@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-lapis: #1848CC;
+  --color-deep-lapis: #0E2A99;
+  --color-near-black: #111827;
+  --color-steel: #6B7280;
+  --color-bone-blue: #D8E0F5;
+  --color-ice: #EEF3FF;
+  --color-white: #FFFFFF;
+
+  --color-ocean: #0A2472;
+  --color-storm: #3A5198;
+  --color-sky: #1A8CD8;
+  --color-frost: #7B9FD4;
+
+  --color-sidebar: #4A6FA5;
+  --color-sidebar-dark: #3A5A8A;
+  --color-soft-blue: #F0F4FA;
+  --color-card-shadow: rgba(24, 72, 204, 0.08);
+
+  --font-sans: var(--font-jost);
+  --font-editorial: var(--font-cormorant);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-near-black);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-lapis);
+  color: white;
+}
+
+/* Sidebar accent panels */
+.sidebar-accent-left {
+  position: relative;
+}
+.sidebar-accent-left::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  background: linear-gradient(180deg, var(--color-sidebar) 0%, var(--color-sidebar-dark) 100%);
+  border-radius: 0 24px 24px 0;
+}
+
+.sidebar-accent-right {
+  position: relative;
+}
+.sidebar-accent-right::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  background: linear-gradient(180deg, var(--color-sidebar) 0%, var(--color-sidebar-dark) 100%);
+  border-radius: 24px 0 0 24px;
+}
+
+@media (max-width: 768px) {
+  .sidebar-accent-left::before,
+  .sidebar-accent-right::after {
+    display: none;
+  }
+}

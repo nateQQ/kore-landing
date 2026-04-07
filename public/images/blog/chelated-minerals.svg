@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#EEF3FF"/>
+      <stop offset="100%" style="stop-color:#D8E0F5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg1)"/>
+
+  <!-- Molecular structure illustration -->
+  <circle cx="400" cy="210" r="60" fill="none" stroke="#1848CC" stroke-width="2" opacity="0.3"/>
+  <circle cx="400" cy="210" r="90" fill="none" stroke="#1848CC" stroke-width="1.5" opacity="0.15"/>
+  <circle cx="400" cy="210" r="120" fill="none" stroke="#1848CC" stroke-width="1" opacity="0.1"/>
+
+  <!-- Central atom -->
+  <circle cx="400" cy="210" r="20" fill="#1848CC" opacity="0.15"/>
+  <circle cx="400" cy="210" r="8" fill="#1848CC" opacity="0.4"/>
+
+  <!-- Chelated bonds -->
+  <circle cx="350" cy="180" r="12" fill="#1A8CD8" opacity="0.25"/>
+  <circle cx="450" cy="180" r="12" fill="#1A8CD8" opacity="0.25"/>
+  <circle cx="370" cy="250" r="12" fill="#1A8CD8" opacity="0.25"/>
+  <circle cx="430" cy="250" r="12" fill="#1A8CD8" opacity="0.25"/>
+
+  <!-- Bond lines -->
+  <line x1="358" y1="186" x2="392" y2="204" stroke="#1848CC" stroke-width="1.5" opacity="0.3"/>
+  <line x1="442" y1="186" x2="408" y2="204" stroke="#1848CC" stroke-width="1.5" opacity="0.3"/>
+  <line x1="378" y1="244" x2="394" y2="218" stroke="#1848CC" stroke-width="1.5" opacity="0.3"/>
+  <line x1="422" y1="244" x2="406" y2="218" stroke="#1848CC" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Decorative dots -->
+  <circle cx="300" cy="150" r="4" fill="#1848CC" opacity="0.1"/>
+  <circle cx="520" cy="280" r="6" fill="#1A8CD8" opacity="0.1"/>
+  <circle cx="280" cy="260" r="3" fill="#7B9FD4" opacity="0.15"/>
+  <circle cx="530" cy="160" r="5" fill="#7B9FD4" opacity="0.12"/>
+
+  <!-- Tag -->
+  <rect x="335" y="350" width="130" height="28" rx="14" fill="#1848CC" opacity="0.1"/>
+  <text x="400" y="369" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1848CC" text-anchor="middle" letter-spacing="0.1em">ABSORPTION</text>
+
+  <!-- Title -->
+  <text x="400" y="420" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#111827" text-anchor="middle">Why Chelated Minerals Matter</text>
+  <text x="400" y="448" font-family="system-ui, sans-serif" font-size="16" fill="#6B7280" text-anchor="middle">More than you think</text>
+
+  <!-- KORE watermark -->
+  <text x="400" y="485" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1848CC" text-anchor="middle" letter-spacing="0.16em" opacity="0.4">KORE LAB</text>
+</svg>
