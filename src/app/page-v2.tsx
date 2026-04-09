@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { LanguageProvider, useLanguage } from "@/lib/LanguageContext";
 import { withChantamLink } from "@/lib/renderLinks";
@@ -34,31 +34,39 @@ const accentBgLightMap: Record<string, string> = {
 function Header() {
   const { locale, t, toggleLocale } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
+    <header className={`fixed top-0 inset-x-0 z-50 backdrop-blur-md transition-colors duration-300 ${scrolled ? "bg-lapis" : "bg-transparent"}`}>
       <div className="mx-auto max-w-[1280px] flex items-center justify-between px-6 lg:px-20 h-18">
-        {/* Wordmark */}
+        {/* Wordmark - white version */}
         <Image
-          src="/images/logos/kore-header-lapis-sm.png"
+          src="/images/logos/kore-header-white-sm.png"
           alt="KORE"
-          width={80}
-          height={28}
+          width={104}
+          height={37}
           priority
         />
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8 text-[13px] tracking-[0.04em] font-medium text-steel">
-          <a href="#approach" className="hover:text-lapis transition-colors">
+        <nav className="hidden md:flex items-center gap-8 text-[13px] tracking-[0.04em] font-medium text-white/80">
+          <a href="#approach" className="hover:text-white transition-colors">
             {t.nav.approach}
           </a>
-          <a href="#products" className="hover:text-lapis transition-colors">
+          <a href="#knowledge" className="hover:text-white transition-colors">
             {t.nav.products}
           </a>
-          <a href="#team" className="hover:text-lapis transition-colors">
+          <a href="#team" className="hover:text-white transition-colors">
             {t.nav.team}
           </a>
-          <a href="#contact" className="hover:text-lapis transition-colors">
+          <a href="mailto:neil@kore.vn" className="hover:text-white transition-colors">
             {t.nav.contact}
           </a>
         </nav>
@@ -67,7 +75,7 @@ function Header() {
         <div className="flex items-center gap-3">
           <button
             onClick={toggleLocale}
-            className="text-[13px] font-medium border border-bone-blue rounded-full px-3 py-1 text-steel hover:text-lapis hover:border-lapis transition-colors cursor-pointer"
+            className="text-[13px] font-medium border border-white/30 rounded-full px-3 py-1 text-white/80 hover:text-white hover:border-white transition-colors cursor-pointer"
           >
             {locale === "vi" ? "EN" : "VI"}
           </button>
@@ -79,13 +87,13 @@ function Header() {
             aria-label="Menu"
           >
             <span
-              className={`block w-5 h-[1.5px] bg-near-black transition-all ${menuOpen ? "rotate-45 translate-y-[4.5px]" : ""}`}
+              className={`block w-5 h-[1.5px] bg-white transition-all ${menuOpen ? "rotate-45 translate-y-[4.5px]" : ""}`}
             />
             <span
-              className={`block w-5 h-[1.5px] bg-near-black transition-all ${menuOpen ? "opacity-0" : ""}`}
+              className={`block w-5 h-[1.5px] bg-white transition-all ${menuOpen ? "opacity-0" : ""}`}
             />
             <span
-              className={`block w-5 h-[1.5px] bg-near-black transition-all ${menuOpen ? "-rotate-45 -translate-y-[4.5px]" : ""}`}
+              className={`block w-5 h-[1.5px] bg-white transition-all ${menuOpen ? "-rotate-45 -translate-y-[4.5px]" : ""}`}
             />
           </button>
         </div>
@@ -93,32 +101,32 @@ function Header() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <nav className="md:hidden bg-white border-t border-bone-blue px-6 py-4 flex flex-col gap-4 shadow-lg rounded-b-2xl">
+        <nav className={`md:hidden border-t border-white/10 px-6 py-4 flex flex-col gap-4 ${scrolled ? "bg-deep-lapis" : "bg-[#040D2E]/95 backdrop-blur-md"}`}>
           <a
             href="#approach"
             onClick={() => setMenuOpen(false)}
-            className="text-sm font-medium text-near-black"
+            className="text-sm font-medium text-white/80 hover:text-white transition-colors"
           >
             {t.nav.approach}
           </a>
           <a
-            href="#products"
+            href="#knowledge"
             onClick={() => setMenuOpen(false)}
-            className="text-sm font-medium text-near-black"
+            className="text-sm font-medium text-white/80 hover:text-white transition-colors"
           >
             {t.nav.products}
           </a>
           <a
             href="#team"
             onClick={() => setMenuOpen(false)}
-            className="text-sm font-medium text-near-black"
+            className="text-sm font-medium text-white/80 hover:text-white transition-colors"
           >
             {t.nav.team}
           </a>
           <a
-            href="#contact"
+            href="mailto:neil@kore.vn"
             onClick={() => setMenuOpen(false)}
-            className="text-sm font-medium text-near-black"
+            className="text-sm font-medium text-white/80 hover:text-white transition-colors"
           >
             {t.nav.contact}
           </a>
@@ -135,7 +143,7 @@ function StatsBar() {
   const { t } = useLanguage();
   const statsRef = useRevealChildren<HTMLDivElement>(120);
   return (
-    <section className="pt-18 bg-white">
+    <section className="bg-white">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-20 py-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6" ref={statsRef}>
           {t.stats.map((stat, i) => (
@@ -155,156 +163,201 @@ function StatsBar() {
 }
 
 /* ═══════════════════════════════════════════════
-   HERO - Reference-inspired split with floating cards
+   HERO - Full-bleed abstract with overlaid text
    ═══════════════════════════════════════════════ */
 function HeroSection() {
   const { t } = useLanguage();
-  const heroTextRef = useReveal<HTMLDivElement>();
   return (
-    <section className="relative bg-white overflow-hidden sidebar-accent-left">
-      <div className="relative mx-auto max-w-[1280px] px-6 lg:px-20 py-16 md:py-24">
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left: Text content */}
-          <div className="relative z-10 reveal-left" ref={heroTextRef}>
-            <div className="inline-flex items-center gap-2 bg-lapis/10 text-lapis text-xs font-semibold tracking-wider uppercase px-4 py-2 rounded-full mb-6">
-              <span className="w-2 h-2 bg-lapis rounded-full" />
-              {t.hero.label}
-            </div>
+    <section className="relative flex items-center overflow-hidden" style={{ minHeight: "90vh", background: "linear-gradient(135deg, #040D2E 0%, #081545 40%, #040D2E 100%)" }}>
+      {/* ── Abstract background layer ── */}
 
-            <h1 className="text-[clamp(32px,5vw,48px)] font-bold text-near-black leading-[1.1] tracking-tight">
-              {t.hero.headline}
-              <br />
-              <span className="text-lapis">{t.hero.subheadline}</span>
-            </h1>
+      {/* Radial glow - offset right */}
+      <div
+        className="absolute top-1/2 left-[60%] -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(24,72,204,0.2) 0%, rgba(10,36,114,0.08) 35%, transparent 65%)",
+          animation: "glow-pulse 8s ease-in-out infinite",
+        }}
+      />
 
-            <p className="mt-6 text-base text-steel leading-[1.7] max-w-lg">
-              {t.hero.description}
-            </p>
+      {/* Concentric aperture rings - centered right of hero */}
+      {[480, 390, 310, 240, 170, 110, 65].map((size, i) => (
+        <div
+          key={i}
+          className="absolute pointer-events-none rounded-full"
+          style={{
+            width: size,
+            height: size,
+            top: "50%",
+            left: "62%",
+            marginLeft: -size / 2,
+            marginTop: -size / 2,
+            border: `${i >= 4 ? 1.5 : 1}px solid rgba(26,140,216,${0.15 + i * 0.07})`,
+            boxShadow: i >= 4 ? `0 0 ${8 + i * 4}px rgba(26,140,216,${0.1 + i * 0.04})` : "none",
+            animation: `spin ${60 - i * 6}s linear infinite ${i % 2 === 0 ? "" : "reverse"}, pulse-ring ${7 + i}s ease-in-out ${i * 0.4}s infinite`,
+          }}
+        />
+      ))}
 
-            <div className="mt-8 flex items-center gap-4">
-              <a
-                href="#approach"
-                className="inline-flex items-center gap-2 bg-lapis text-white px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide hover:bg-deep-lapis transition-colors shadow-lg shadow-lapis/25"
-              >
-                {t.hero.cta}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M8 3L13 8L8 13M13 8H3"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
+      {/* Pupil - Aperture Mark */}
+      <div
+        className="absolute pointer-events-none w-8 h-8 rounded-full"
+        style={{
+          top: "50%",
+          left: "62%",
+          marginLeft: -16,
+          marginTop: -16,
+          background: "rgba(26,140,216,0.7)",
+          boxShadow: "0 0 24px rgba(26,140,216,0.6), 0 0 48px rgba(26,140,216,0.3)",
+          animation: "glow-pulse 4s ease-in-out infinite",
+        }}
+      />
 
-          {/* Right: Visual composition with floating cards */}
-          <div className="relative hidden md:block min-h-[420px]">
-            {/* Main visual area - rounded blue gradient */}
-            <div
-              className="relative w-full h-[420px] bg-gradient-to-br from-ice via-soft-blue to-bone-blue rounded-3xl overflow-hidden"
-              style={{ animation: "visual-enter 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both" }}
+      {/* Orbital dots - true circular orbits around center (62%, 50%) */}
+      {[
+        { radius: 85,  size: 5, dur: 18, phase: 0.10, color: "rgba(26,140,216,0.90)" },
+        { radius: 120, size: 4, dur: 23, phase: 0.42, color: "rgba(26,140,216,0.75)", rev: true },
+        { radius: 155, size: 6, dur: 30, phase: 0.68, color: "rgba(26,140,216,0.85)" },
+        { radius: 195, size: 3, dur: 40, phase: 0.22, color: "rgba(123,159,212,0.80)", rev: true },
+        { radius: 240, size: 4, dur: 52, phase: 0.55, color: "rgba(26,140,216,0.65)" },
+      ].map((orb, i) => (
+        /* Wrapper anchored at ring center — rotates to drive the orbit */
+        <div
+          key={`orb${i}`}
+          className="absolute pointer-events-none"
+          style={{
+            top: "50%",
+            left: "62%",
+            width: 0,
+            height: 0,
+            animation: `spin ${orb.dur}s linear ${-(orb.phase * orb.dur)}s infinite${orb.rev ? " reverse" : ""}`,
+          }}
+        >
+          {/* Dot offset from center = orbit radius */}
+          <div
+            className="absolute rounded-full"
+            style={{
+              width: orb.size,
+              height: orb.size,
+              left: orb.radius,
+              top: -orb.size / 2,
+              background: orb.color,
+              boxShadow: `0 0 ${orb.size * 3}px ${orb.color}`,
+            }}
+          />
+        </div>
+      ))}
+
+      {/* Arc segments */}
+      <svg
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        viewBox="0 0 1280 720"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        style={{ animation: "spin 90s linear infinite" }}
+      >
+        <path
+          d="M800 160 A200 200 0 0 1 1000 360"
+          stroke="rgba(26,140,216,0.1)"
+          strokeWidth="0.8"
+        />
+        <path
+          d="M800 560 A200 200 0 0 1 600 360"
+          stroke="rgba(24,72,204,0.08)"
+          strokeWidth="0.8"
+        />
+      </svg>
+      <svg
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        viewBox="0 0 1280 720"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        style={{ animation: "spin 70s linear infinite reverse" }}
+      >
+        <path
+          d="M560 360 A280 280 0 0 1 800 80"
+          stroke="rgba(123,159,212,0.06)"
+          strokeWidth="0.5"
+        />
+        <path
+          d="M1040 360 A280 280 0 0 1 800 640"
+          stroke="rgba(24,72,204,0.05)"
+          strokeWidth="0.5"
+        />
+      </svg>
+
+      {/* Dot grid texture */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.04]"
+        style={{
+          backgroundImage: "radial-gradient(circle at 1px 1px, #7B9FD4 0.5px, transparent 0)",
+          backgroundSize: "40px 40px",
+        }}
+      />
+
+      {/* Keyword labels - orbiting the ring cluster */}
+      <span
+        className="absolute pointer-events-none text-[10px] font-bold tracking-[0.22em] uppercase text-sky/40 hero-content-animated"
+        style={{ top: "19%", left: "65%", animationDelay: "1.2s" }}
+      >
+        {t.hero.badge1}
+      </span>
+      <span
+        className="absolute pointer-events-none text-[10px] font-bold tracking-[0.22em] uppercase text-sky/35 hero-content-animated"
+        style={{ bottom: "20%", left: "68%", animationDelay: "1.5s" }}
+      >
+        {t.hero.badge2}
+      </span>
+      <span
+        className="absolute pointer-events-none text-[9px] tracking-[0.28em] uppercase text-frost/30 hero-content-animated"
+        style={{ top: "40%", left: "80%", animationDelay: "1.8s" }}
+      >
+        Evidence-based
+      </span>
+      <span
+        className="absolute pointer-events-none text-[9px] tracking-[0.25em] uppercase text-sky/25 hero-content-animated"
+        style={{ bottom: "32%", left: "76%", animationDelay: "2.1s" }}
+      >
+        Healthspan
+      </span>
+
+      {/* ── Content layer ── */}
+      <div className="relative z-10 mx-auto max-w-[1280px] px-6 lg:px-20 pt-28 pb-16 w-full">
+        <div className="max-w-2xl hero-content-animated" style={{ animationDelay: "0.3s" }}>
+          <h1 className="text-[clamp(44px,7vw,72px)] font-bold text-white leading-[1.02] tracking-tight">
+            {t.hero.headline}
+            <br />
+            <span className="text-sky">{t.hero.subheadline}</span>
+          </h1>
+
+          <p className="mt-8 text-lg text-white/50 font-medium leading-[1.5] max-w-xl">
+            {t.hero.movement}
+          </p>
+
+          <p className="mt-4 text-base text-white/35 leading-[1.7] max-w-lg">
+            {t.hero.description}
+          </p>
+
+          <div className="mt-10 flex items-center gap-4">
+            <a
+              href="#approach"
+              className="inline-flex items-center gap-2 bg-white text-lapis px-8 py-4 rounded-full text-sm font-semibold tracking-wide hover:bg-ice transition-colors"
             >
-              {/* Central molecular visual */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-48 h-48 relative">
-                  {/* DNA-inspired rings - existing spin + added pulse */}
-                  <div
-                    className="absolute inset-0 rounded-full border-2 border-lapis/20 animate-[spin_20s_linear_infinite]"
-                    style={{ animation: "spin 20s linear infinite, pulse-ring 6s ease-in-out infinite" }}
-                  />
-                  <div
-                    className="absolute inset-4 rounded-full border-2 border-sky/30 animate-[spin_15s_linear_infinite_reverse]"
-                    style={{ animation: "spin 15s linear infinite reverse, pulse-ring 5s ease-in-out 1s infinite" }}
-                  />
-                  <div
-                    className="absolute inset-8 rounded-full border-2 border-lapis/15 animate-[spin_25s_linear_infinite]"
-                    style={{ animation: "spin 25s linear infinite, pulse-ring 4s ease-in-out 0.5s infinite" }}
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <svg
-                      width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1848CC" strokeWidth="1"
-                      className="opacity-60"
-                      style={{ animation: "glow-pulse 3s ease-in-out infinite" }}
-                    >
-                      <circle cx="12" cy="12" r="3" />
-                      <circle cx="12" cy="12" r="8" />
-                      <path d="M12 4v2M12 18v2M4 12h2M18 12h2" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating dots for depth - animated */}
-              <div
-                className="absolute top-12 left-12 w-3 h-3 bg-lapis/20 rounded-full"
-                style={{ animation: "float-up 4s ease-in-out infinite" }}
-              />
-              <div
-                className="absolute top-24 right-16 w-2 h-2 bg-sky/30 rounded-full"
-                style={{ animation: "float-down 5s ease-in-out 0.5s infinite" }}
-              />
-              <div
-                className="absolute bottom-20 left-20 w-2 h-2 bg-lapis/15 rounded-full"
-                style={{ animation: "float-up 6s ease-in-out 1s infinite" }}
-              />
-              <div
-                className="absolute bottom-32 right-24 w-4 h-4 bg-sky/10 rounded-full"
-                style={{ animation: "float-down 4.5s ease-in-out 0.8s infinite" }}
-              />
-            </div>
-
-            {/* Floating badge - top right */}
-            <div
-              className="absolute -top-2 right-4 bg-white rounded-2xl px-5 py-4 shadow-xl shadow-card-shadow border border-bone-blue/50"
-              style={{ animation: "badge-enter-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both, float-up 5s ease-in-out 1.4s infinite" }}
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-lapis/10 flex items-center justify-center">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1848CC" strokeWidth="2">
-                    <path d="M12 2l8 4v6c0 5.5-3.8 10.7-8 12-4.2-1.3-8-6.5-8-12V6l8-4z" />
-                    <path d="M9 12l2 2 4-4" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-near-black">{t.hero.badge1}</p>
-                  <p className="text-[10px] text-steel">Verified</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating badge - bottom left */}
-            <div
-              className="absolute bottom-4 -left-4 bg-lapis rounded-2xl px-5 py-4 shadow-xl shadow-lapis/20"
-              style={{ animation: "badge-enter-left 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both, float-down 6s ease-in-out 1.6s infinite" }}
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                    <circle cx="12" cy="12" r="3" />
-                    <circle cx="12" cy="12" r="8" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-white">{t.hero.badge2}</p>
-                  <p className="text-[10px] text-white/70">Premium</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating stat badge - middle right */}
-            <div
-              className="absolute top-1/2 -right-6 -translate-y-1/2 bg-white rounded-2xl px-4 py-3 shadow-lg shadow-card-shadow border border-bone-blue/50"
-              style={{ animation: "badge-enter-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1s both, float-up 7s ease-in-out 1.8s infinite" }}
-            >
-              <p className="text-2xl font-bold text-lapis">99.9%</p>
-              <p className="text-[10px] text-steel mt-0.5">Quality Rate</p>
-            </div>
+              {t.hero.cta}
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M8 3L13 8L8 13M13 8H3"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
           </div>
         </div>
       </div>
+
     </section>
   );
 }
@@ -386,8 +439,19 @@ function ApproachSection() {
 }
 
 /* ═══════════════════════════════════════════════
-   FOUNDERS - Horizontal cards with circular photos
+   FOUNDERS - Side-photo editorial cards
    ═══════════════════════════════════════════════ */
+const founderPhotos = [
+  {
+    src: "/images/team/Tu-Anh-2.jpg",
+    imgStyle: { objectPosition: "62% top", transform: "scale(1.2) translateY(-10%)", transformOrigin: "62% top" },
+  },
+  {
+    src: "/images/team/Tu-nguyen.jpeg",
+    imgStyle: { objectPosition: "center top" },
+  },
+];
+
 function FoundersSection() {
   const { t } = useLanguage();
   const headerRef = useReveal<HTMLDivElement>();
@@ -395,11 +459,12 @@ function FoundersSection() {
   return (
     <section id="team" className="py-20 md:py-28 bg-white overflow-hidden">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-20">
-        {/* Section tag + header */}
+        {/* Section label */}
         <div className="inline-flex items-center gap-2 bg-lapis/10 text-lapis text-xs font-semibold tracking-wider uppercase px-4 py-2 rounded-full mb-6">
           {t.founders.label}
         </div>
 
+        {/* Split header */}
         <div className="grid md:grid-cols-2 gap-8 lg:gap-16 items-start mb-14 reveal-up" ref={headerRef}>
           <h2 className="text-[clamp(28px,3.5vw,36px)] font-bold text-near-black tracking-tight leading-[1.15]">
             {t.founders.headline}
@@ -411,38 +476,51 @@ function FoundersSection() {
           </div>
         </div>
 
-        {/* Founder cards - horizontal layout like reference team section */}
+        {/* Founder cards */}
         <div className="grid md:grid-cols-2 gap-8" ref={cardsRef}>
           {t.founders.members.map((member, i) => (
             <div
               key={i}
-              className="bg-soft-blue rounded-3xl p-8 md:p-10 hover:shadow-xl hover:shadow-card-shadow transition-all duration-300 reveal-child"
+              className="rounded-2xl overflow-hidden bg-soft-blue flex flex-col sm:flex-row hover:shadow-xl hover:shadow-card-shadow transition-all duration-300 reveal-child"
             >
-              {/* Top row: avatar + info */}
-              <div className="flex items-center gap-5 mb-6">
-                {/* Avatar circle */}
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-lapis to-sky flex items-center justify-center shrink-0 shadow-lg shadow-lapis/20">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M5 20c0-4 3.5-7 7-7s7 3 7 7" />
-                  </svg>
-                </div>
+              {/* ── Photo panel ── */}
+              <div
+                className="relative shrink-0 w-full sm:w-[42%]"
+                style={{ minHeight: "300px" }}
+              >
+                <Image
+                  src={founderPhotos[i].src}
+                  alt={member.name}
+                  fill
+                  className="object-cover"
+                  style={founderPhotos[i].imgStyle}
+                  sizes="(max-width: 640px) 100vw, 260px"
+                />
+                {/* Subtle bottom fade so photo bleeds into content on mobile */}
+                <div className="absolute bottom-0 inset-x-0 h-16 sm:hidden bg-gradient-to-t from-soft-blue to-transparent" />
+              </div>
+
+              {/* ── Content panel ── */}
+              <div className="flex-1 p-7 flex flex-col justify-between">
                 <div>
                   <h3 className="text-xl font-bold text-near-black tracking-tight">
                     {member.name}
                   </h3>
-                  <p className="mt-1 text-sm text-lapis font-medium">{member.title}</p>
+                  <p className="mt-1 mb-5 text-sm font-medium text-lapis">
+                    {member.title}
+                  </p>
+                  <p className="text-sm text-steel leading-[1.75]">
+                    {member.bio}
+                  </p>
                 </div>
+
+                {/* Quote */}
+                <blockquote className="mt-6 pt-5 border-t border-bone-blue/60">
+                  <p className="text-[15px] font-light italic text-near-black/75 leading-[1.7] font-[family-name:var(--font-cormorant)]">
+                    &ldquo;{member.quote}&rdquo;
+                  </p>
+                </blockquote>
               </div>
-
-              <p className="text-sm text-steel leading-[1.7]">{member.bio}</p>
-
-              {/* Quote */}
-              <blockquote className="mt-6 pt-6 border-t border-bone-blue/50">
-                <p className="text-base font-light italic text-near-black/80 leading-[1.7] font-[family-name:var(--font-cormorant)]">
-                  &ldquo;{member.quote}&rdquo;
-                </p>
-              </blockquote>
             </div>
           ))}
         </div>
@@ -611,13 +689,13 @@ function KnowledgeSection() {
   const articlesRef = useRevealChildren<HTMLDivElement>(150);
 
   const articleBanners = [
-    "/images/blog/chelated-minerals.svg",
-    "/images/blog/magnesium-comparison.svg",
-    "/images/blog/supplement-labels.svg",
+    "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&q=80&auto=format&fit=crop",
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-soft-blue sidebar-accent-right overflow-hidden">
+    <section id="knowledge" className="py-20 md:py-28 bg-soft-blue sidebar-accent-right overflow-hidden">
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-20">
         {/* Section tag */}
         <div className="inline-flex items-center gap-2 bg-lapis/10 text-lapis text-xs font-semibold tracking-wider uppercase px-4 py-2 rounded-full mb-6">
@@ -639,16 +717,22 @@ function KnowledgeSection() {
         {/* Article cards - 3 columns */}
         <div className="grid md:grid-cols-3 gap-6" ref={articlesRef}>
           {t.knowledge.articles.map((article, i) => (
-            <div key={i} className="bg-white rounded-2xl overflow-hidden shadow-lg shadow-card-shadow border border-bone-blue/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group reveal-child">
-              {/* Cover banner */}
-              <div className="aspect-[16/10] overflow-hidden">
+            <div key={i} className="bg-white rounded-2xl overflow-hidden shadow-lg border border-bone-blue/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group reveal-child">
+              {/* Cover banner - Unsplash photos */}
+              <div className="aspect-[16/10] overflow-hidden relative">
                 <Image
                   src={articleBanners[i]}
                   alt={article.title}
-                  width={800}
-                  height={500}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
+                {/* Coming soon overlay */}
+                <div className="absolute inset-0 bg-near-black/30 flex items-center justify-center">
+                  <span className="text-white text-xs font-semibold tracking-widest uppercase bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">
+                    {article.coming}
+                  </span>
+                </div>
               </div>
 
               {/* Content */}
@@ -728,8 +812,8 @@ function Footer() {
             <Image
               src="/images/logos/kore-header-lapis-sm.png"
               alt="KORE"
-              width={64}
-              height={22}
+              width={77}
+              height={27}
             />
             <p className="mt-2 text-[13px] text-steel">{t.footer.tagline}</p>
           </div>
@@ -738,10 +822,13 @@ function Footer() {
             <a href="#approach" className="hover:text-lapis transition-colors">
               {t.footer.links.about}
             </a>
-            <a href="#products" className="hover:text-lapis transition-colors">
+            <a href="#knowledge" className="hover:text-lapis transition-colors">
               {t.footer.links.products}
             </a>
-            <a href="#contact" className="hover:text-lapis transition-colors">
+            <a href="#team" className="hover:text-lapis transition-colors">
+              {t.footer.links.blog}
+            </a>
+            <a href="mailto:neil@kore.vn" className="hover:text-lapis transition-colors">
               {t.footer.links.contact}
             </a>
           </nav>

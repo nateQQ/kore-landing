@@ -4,63 +4,65 @@ export const translations = {
   vi: {
     nav: {
       approach: "Về KORE",
-      products: "Sản phẩm",
+      products: "Kiến thức",
       team: "Đội ngũ",
       contact: "Liên hệ",
     },
     hero: {
       label: "Health Solution Provider",
-      headline: "Sức khoẻ đúng cách",
-      subheadline: "từ nguồn đúng.",
+      headline: "Không chỉ thọ",
+      subheadline: "mà còn khoẻ.",
+      movement:
+        "Không chỉ phân phối - KORE là phong trào giáo dục sức khoẻ.",
       description:
-        "Người Việt xứng đáng được tiếp cận kiến thức đúng về vi chất - và những sản phẩm thực sự tốt để đi cùng kiến thức đó.",
-      cta: "Tìm hiểu thêm",
-      badge1: "Kiến thức đúng",
-      badge2: "Sản phẩm chất lượng",
+        "Từ Lifestyle Medicine đến Longevity science, KORE dịch kiến thức y khoa thành quyết định sức khoẻ mà bạn thực sự hiểu.",
+      cta: "Khám phá KORE",
+      badge1: "Lifestyle Medicine",
+      badge2: "Longevity",
     },
     stats: [
       {
-        number: "100%",
-        label: "Minh bạch",
-        desc: "Công thức, liều lượng, nguồn gốc rõ ràng",
+        number: "Longevity",
+        label: "Sống thọ khoẻ",
+        desc: "Sức khoẻ bền vững - không chỉ vắng mặt của bệnh tật",
       },
       {
-        number: "3x",
-        label: "Sinh khả dụng",
-        desc: "Chelated minerals hấp thụ vượt trội",
+        number: "Lifestyle",
+        label: "Y học lối sống",
+        desc: "Dinh dưỡng, giấc ngủ, vận động - một hệ thống",
       },
       {
-        number: "GSP",
-        label: "Chuẩn dược",
-        desc: "Cold-chain từ kho đến tay bạn",
+        number: "Evidence",
+        label: "Dựa trên bằng chứng",
+        desc: "Khoa học lâm sàng, không phải quảng cáo",
       },
       {
-        number: "Chân Tâm",
-        label: "Đối tác tin cậy",
-        desc: "Vận hành chuỗi cung ứng",
+        number: "Education",
+        label: "Giáo dục trước tiên",
+        desc: "Hiểu trước, quyết định sau",
       },
     ],
     approach: {
-      label: "Cách tiếp cận",
+      label: "Sứ mệnh",
       headline: "Không chỉ phân phối",
-      subheadline: "KORE - Nơi kiến thức gặp sản phẩm",
+      subheadline: "KORE - phong trào giáo dục sức khoẻ",
       description:
-        "Người Việt ngày càng sống thọ hơn. Nhưng sống thọ không có nghĩa là sống khỏe. KORE ra đời vì một niềm tin đơn giản: sức khỏe bền vững bắt đầu từ nền tảng - từ kiến thức đúng và những sản phẩm thực sự tốt.",
+        "Người Việt ngày càng sống thọ hơn. Nhưng sống thọ không có nghĩa là sống khoẻ. Khoảng cách đó phần lớn nằm ở kiến thức vi chất - cơ thể cần gì, cần bao nhiêu, và từ nguồn nào thực sự có tác dụng.",
       pillars: [
         {
           key: "Curate",
           title: "Chọn lọc khắt khe",
-          desc: "Chỉ phân phối sản phẩm dạng hấp thụ sinh học cao, công thức minh bạch, liều lượng rõ ràng, kiểm định độc lập.",
+          desc: "Chỉ sản phẩm dạng hấp thụ sinh học cao, công thức minh bạch, liều lượng rõ ràng, kiểm định độc lập.",
         },
         {
           key: "Educate",
-          title: "Kiến thức đúng",
-          desc: "Dịch kiến thức vi chất phức tạp ra ngôn ngữ người Việt hiểu được. Không quảng cáo mơ hồ, không lời khuyên không rõ ràng.",
+          title: "Kiến thức thực sự",
+          desc: "Dịch khoa học vi chất phức tạp ra ngôn ngữ mà người Việt hiểu được. Không quảng cáo, không mơ hồ.",
         },
         {
           key: "Consult",
           title: "Tư vấn chuyên môn",
-          desc: "Đội ngũ dược sĩ tư vấn sản phẩm phù hợp từng nhu cầu cụ thể. Không bán hàng - chúng tôi tư vấn sức khoẻ.",
+          desc: "Dược sĩ và chuyên gia Lifestyle Medicine tư vấn theo từng nhu cầu cụ thể. Không bán hàng - tư vấn sức khoẻ.",
         },
       ],
     },
@@ -68,19 +70,19 @@ export const translations = {
       label: "Đội ngũ sáng lập",
       headline: "Hai góc nhìn, một sứ mệnh",
       description:
-        "Từ việc tìm kiếm cá nhân đến sứ mệnh chung - đó là câu chuyện của KORE.",
+        "Từ hành trình cá nhân đến sứ mệnh chung - đó là câu chuyện của KORE.",
       members: [
         {
           name: "Tú Anh",
           title: "Co-founder - Lifestyle Medicine",
-          bio: "Tú Anh đến với sức khoẻ không qua con đường lâm sàng - mà qua hành trình cá nhân: tìm hiểu về cơ thể, về cách ăn uống, ngủ nghỉ, vận động ảnh hưởng đến chất lượng sống ra sao. Góc nhìn của Tú Anh trong KORE: làm sao để kiến thức phức tạp trở nên gần gũi, để người bình thường hiểu được cơ thể mình cần gì.",
+          bio: "Đến với sức khoẻ qua hành trình cá nhân, Tú Anh mang góc nhìn Lifestyle Medicine vào KORE: làm sao để kiến thức phức tạp trở nên gần gũi, để mọi người thực sự hiểu cơ thể mình cần gì.",
           quote:
-            "Tôi bắt đầu từ việc tìm câu trả lời cho chính mình. Rồi nhận ra người xung quanh mình cũng đang thiếu những câu trả lời đó.",
+            "Tôi bắt đầu từ việc tìm câu trả lời cho chính mình. Rồi nhận ra người xung quanh cũng đang thiếu những câu trả lời đó.",
         },
         {
           name: "Tú Nguyễn",
           title: "Co-founder - Dược sĩ",
-          bio: "Tú Nguyễn là dược sĩ, mang vào KORE góc nhìn dược lý và tiêu chuẩn lâm sàng trong việc đánh giá và lựa chọn sản phẩm. Góc nhìn của Tú Nguyễn: cái gì - sản phẩm nào thực sự đạt chuẩn, thành phần nào có sinh khả dụng tốt, đâu là ranh giới giữa sản phẩm đáng tin và sản phẩm chỉ trông đẹp trên nhãn.",
+          bio: "Mang vào KORE góc nhìn dược lý và tiêu chuẩn lâm sàng: sản phẩm nào thực sự đạt chuẩn, thành phần nào có sinh khả dụng tốt, đâu là ranh giới giữa chất lượng thật và chỉ đẹp trên nhãn.",
           quote:
             "Ranh giới giữa sản phẩm đáng tin và sản phẩm chỉ trông đẹp trên nhãn - đó là điều chúng tôi muốn làm rõ.",
         },
@@ -88,9 +90,9 @@ export const translations = {
     },
     products: {
       label: "Sản phẩm được chọn",
-      headline: "CanPrev - Đối tác dược lý",
+      headline: "Bộ sưu tập vi chất nền tảng",
       description:
-        "KORE hợp tác với CanPrev - thương hiệu dược phẩm Canada nổi tiếng với công nghệ chelated minerals (khoáng chất sinh học) có khả năng hấp thụ vượt trội.",
+        "Mỗi sản phẩm được chọn theo tiêu chí: dạng hấp thụ sinh học cao, liều lượng điều trị rõ ràng, không prop blend.",
       items: [
         {
           index: "01",
@@ -107,7 +109,7 @@ export const translations = {
         {
           index: "03",
           name: "D3 + K2",
-          desc: "Tăng cường hấp thụ calcium, bảo vệ xương và tim mạch. Vitamin K2 dạng MK-7.",
+          desc: "Tăng cường hấp thụ calcium, bảo vệ xương và tim mạch. K2 dạng MK-7.",
           accent: "sky",
         },
         {
@@ -118,44 +120,43 @@ export const translations = {
         },
       ],
       cta: "Xem chi tiết",
-      partner: "Mỗi sản phẩm đều trải qua quy trình kiểm định nghiêm ngặt, lưu trữ theo tiêu chuẩn GSP, dán nhãn đầy đủ bằng tiếng Việt.",
+      partner: "Mỗi sản phẩm đều trải qua quy trình kiểm định nghiêm ngặt và lưu trữ theo tiêu chuẩn GSP.",
     },
     trust: {
       label: "Cam kết KORE",
       headline: "Tại sao chọn KORE",
       items: [
         {
-          title: "Kiến thức đúng",
-          desc: "Dịch kiến thức vi chất phức tạp ra ngôn ngữ hiểu được. Không quảng cáo mơ hồ, không lời khuyên không rõ ràng.",
+          title: "Kiến thức trước tiên",
+          desc: "Chúng tôi dịch khoa học y tế thành ngôn ngữ mà bạn hiểu được - trước khi bạn chi tiền.",
         },
         {
-          title: "Sản phẩm thực sự tốt",
-          desc: "Tiêu chuẩn chọn sản phẩm: dạng hấp thụ sinh học cao, công thức minh bạch, không prop blend, kiểm định độc lập.",
+          title: "Lifestyle Medicine",
+          desc: "Góc nhìn toàn diện: dinh dưỡng, giấc ngủ, vận động, vi chất - như một hệ thống sống, không phải từng viên thuốc rời.",
+        },
+        {
+          title: "Longevity focus",
+          desc: "Không phải fix nhanh. KORE xây nền tảng sức khoẻ bền vững - cho 10, 20, 30 năm tới.",
         },
         {
           title: "Đội ngũ chuyên môn",
-          desc: "Tư vấn bởi dược sĩ có chuyên môn. Không bán hàng - chúng tôi tư vấn sức khoẻ.",
-        },
-        {
-          title: "Chuỗi cung ứng tin cậy",
-          desc: "Đảm bảo chất lượng từ khâu nhập đến lưu kho đến giao hàng. Hợp tác với Chân Tâm Pharma - đối tác thực chất.",
+          desc: "Dược sĩ và chuyên gia Lifestyle Medicine cùng tư vấn. Không bán hàng - tư vấn sức khoẻ.",
         },
       ],
     },
     knowledge: {
       label: "KORE Lab",
       headline: "Kiến thức vi chất",
-      description:
-        "Bài viết được biên soạn bởi đội ngũ dược sĩ KORE. Cập nhật mỗi tuần.",
+      description: "Bài viết được biên soạn bởi đội ngũ dược sĩ KORE. Sắp ra mắt.",
       articles: [
         {
-          tag: "Hấp thụ",
-          title: "Tại sao chelated minerals quan trọng hơn bạn tưởng",
+          tag: "Longevity",
+          title: "Tại sao Magnesium là vi chất nền tảng của Longevity",
           coming: "Sắp ra mắt",
         },
         {
-          tag: "Kiến thức",
-          title: "Magnesium glycinate vs. oxide: sự khác biệt lâm sàng",
+          tag: "Lifestyle Medicine",
+          title: "Chelated minerals và bức tranh vi chất toàn diện",
           coming: "Sắp ra mắt",
         },
         {
@@ -166,20 +167,20 @@ export const translations = {
       ],
     },
     cta: {
-      headline: "Bắt đầu hành trình sức khoẻ cùng KORE",
+      headline: "Bắt đầu hành trình Longevity cùng KORE",
       description:
-        "Đăng ký để nhận thông tin về sản phẩm, kiến thức sức khoẻ và ưu đãi đặc biệt khi KORE ra mắt.",
+        "Đăng ký để nhận kiến thức sức khoẻ và cập nhật mới nhất khi KORE ra mắt.",
       placeholder: "Email của bạn",
       button: "Đăng ký nhận tin",
       note: "Chúng tôi tôn trọng quyền riêng tư của bạn. Huỷ đăng ký bất cứ lúc nào.",
     },
     footer: {
       tagline: "Health Solution Provider",
-      copyright: "KORE Vietnam. Đồng hành cùng Chân Tâm Pharma.",
+      copyright: "KORE Vietnam.",
       links: {
         about: "Về KORE",
-        products: "Sản phẩm",
-        blog: "Kiến thức",
+        products: "Kiến thức",
+        blog: "KORE Lab",
         contact: "Liên hệ",
       },
     },
@@ -187,63 +188,65 @@ export const translations = {
   en: {
     nav: {
       approach: "About",
-      products: "Products",
+      products: "Knowledge",
       team: "Team",
       contact: "Contact",
     },
     hero: {
       label: "Health Solution Provider",
-      headline: "Health done right",
-      subheadline: "from the right source.",
+      headline: "Not just longer",
+      subheadline: "but healthier.",
+      movement:
+        "Not just a distributor - KORE is a technology-powered health education movement.",
       description:
-        "Vietnamese people deserve access to proper micronutrient knowledge - and quality products to match.",
-      cta: "Learn more",
-      badge1: "Right knowledge",
-      badge2: "Quality products",
+        "From Lifestyle Medicine to Longevity science, KORE translates medical knowledge into health decisions you actually understand.",
+      cta: "Explore KORE",
+      badge1: "Lifestyle Medicine",
+      badge2: "Longevity",
     },
     stats: [
       {
-        number: "100%",
-        label: "Transparency",
-        desc: "Formula, dosage, origin clearly stated",
+        number: "Longevity",
+        label: "Healthspan",
+        desc: "Sustainable health - not just the absence of disease",
       },
       {
-        number: "3x",
-        label: "Bioavailability",
-        desc: "Chelated minerals with superior absorption",
+        number: "Lifestyle",
+        label: "Lifestyle Medicine",
+        desc: "Nutrition, sleep, movement - as one system",
       },
       {
-        number: "GSP",
-        label: "Pharmaceutical",
-        desc: "Cold-chain from warehouse to doorstep",
+        number: "Evidence",
+        label: "Evidence-based",
+        desc: "Clinical science, not advertising",
       },
       {
-        number: "Chan Tam",
-        label: "Trusted partner",
-        desc: "Supply chain operations",
+        number: "Education",
+        label: "Education first",
+        desc: "Understand before you decide",
       },
     ],
     approach: {
-      label: "Our Approach",
+      label: "Mission",
       headline: "More than distribution",
-      subheadline: "KORE - Where knowledge meets quality",
+      subheadline: "KORE - a health education movement",
       description:
-        "Vietnamese people are living longer. But living longer doesn't mean living healthier. KORE was born from a simple belief: sustainable health starts with foundation - from right knowledge and truly quality products.",
+        "Vietnamese people are living longer. But living longer doesn't mean living healthier. That gap is mostly about knowledge - what the body needs, how much, and from which sources that actually work.",
       pillars: [
         {
           key: "Curate",
           title: "Rigorous selection",
-          desc: "Only bioavailable forms, transparent formulas, clear dosing, independently tested.",
+          desc: "Only bioavailable forms, transparent formulas, clear therapeutic dosing, independently tested.",
         },
         {
           key: "Educate",
-          title: "Right knowledge",
-          desc: "Translating complex micronutrient science into language everyone understands. No vague claims or unclear advice.",
+          title: "Real knowledge",
+          desc: "Translating complex micronutrient science into language people understand. No vague claims.",
         },
         {
           key: "Consult",
           title: "Expert guidance",
-          desc: "Pharmacists match products to individual needs. Not selling - providing health consultations.",
+          desc: "Pharmacists and Lifestyle Medicine specialists match solutions to individual needs.",
         },
       ],
     },
@@ -256,14 +259,14 @@ export const translations = {
         {
           name: "Tu Anh",
           title: "Co-founder - Lifestyle Medicine",
-          bio: "Tu Anh came to health not through clinical pathway - but through personal journey: understanding how eating, sleeping, moving affects quality of life. Tu Anh's perspective in KORE: how to make complex knowledge accessible, so people understand what their body needs.",
+          bio: "Coming to health through a personal journey, Tu Anh brings the Lifestyle Medicine perspective: making complex knowledge accessible so everyone truly understands what their body needs.",
           quote:
             "I started by finding answers for myself. Then realized the people around me were missing those same answers.",
         },
         {
           name: "Tu Nguyen",
           title: "Co-founder - Pharmacist",
-          bio: "Tu Nguyen is a pharmacist, bringing pharmaceutical and clinical standards to KORE for evaluating and selecting products. Tu Nguyen's perspective: which products truly meet standards, which forms offer real bioavailability, where quality truly is versus just looking good on the label.",
+          bio: "Bringing pharmaceutical expertise and clinical standards to KORE: which products truly meet standards, which forms offer real bioavailability, and where genuine quality ends and marketing begins.",
           quote:
             "The line between a trustworthy product and one that just looks good on the label - that is what we want to clarify.",
         },
@@ -271,26 +274,26 @@ export const translations = {
     },
     products: {
       label: "Selected products",
-      headline: "CanPrev - Pharmaceutical partner",
+      headline: "Foundational micronutrient stack",
       description:
-        "KORE partners with CanPrev - Canada's pharmaceutical-grade supplement brand renowned for chelated mineral technology with superior bioavailability.",
+        "Each product is selected by criteria: bioavailable form, clear therapeutic dosing, no proprietary blends.",
       items: [
         {
           index: "01",
           name: "Magnesium Bis-Glycinate 200",
-          desc: "Supports sleep, stress relief, muscle recovery. Chelated form with 3x better absorption than oxide.",
+          desc: "Supports sleep, stress relief, muscle recovery. Chelated form with 3x better absorption.",
           accent: "storm",
         },
         {
           index: "02",
           name: "Zinc Bis-Glycinate 25",
-          desc: "Boosts immunity, supports skin and hormones. Gentle on stomach.",
+          desc: "Boosts immunity, supports skin and hormones. Gentle on the stomach.",
           accent: "lapis",
         },
         {
           index: "03",
           name: "D3 + K2",
-          desc: "Enhances calcium absorption, protects bones and cardiovascular health. MK-7 form of K2.",
+          desc: "Enhances calcium absorption, protects bones and cardiovascular health. MK-7 form.",
           accent: "sky",
         },
         {
@@ -301,68 +304,67 @@ export const translations = {
         },
       ],
       cta: "View details",
-      partner: "Every product undergoes rigorous quality control, stored to GSP standards, with full Vietnamese labeling.",
+      partner: "Every product undergoes rigorous quality control and is stored to pharmaceutical GSP standards.",
     },
     trust: {
       label: "KORE's Promise",
       headline: "Why choose KORE",
       items: [
         {
-          title: "Right knowledge",
-          desc: "Translating complex micronutrient science into understandable language. No vague claims or unclear advice.",
+          title: "Knowledge first",
+          desc: "We translate medical science into language you understand - before you spend money.",
         },
         {
-          title: "Truly quality products",
-          desc: "Selection criteria: bioavailable forms, transparent formula, no proprietary blends, independently tested.",
+          title: "Lifestyle Medicine",
+          desc: "Holistic view: nutrition, sleep, movement, micronutrients - as one living system, not individual pills.",
+        },
+        {
+          title: "Longevity focus",
+          desc: "Not a quick fix. KORE builds sustainable health foundations - for the next 10, 20, 30 years.",
         },
         {
           title: "Expert team",
-          desc: "Guided by licensed pharmacists. Not selling - providing health consultations.",
-        },
-        {
-          title: "Reliable supply chain",
-          desc: "Quality assured from import to warehouse to delivery. Partnership with Chan Tam Pharma - a real operational commitment.",
+          desc: "Pharmacists and Lifestyle Medicine specialists consult together. Not selling - providing health guidance.",
         },
       ],
     },
     knowledge: {
       label: "KORE Lab",
       headline: "Micronutrient knowledge",
-      description:
-        "Articles curated by KORE's pharmacist team. Updated weekly.",
+      description: "Articles curated by KORE's pharmacist team. Coming soon.",
       articles: [
         {
-          tag: "Absorption",
-          title: "Why chelated minerals matter more than you think",
+          tag: "Longevity",
+          title: "Why Magnesium is the foundational micronutrient for Longevity",
           coming: "Coming soon",
         },
         {
-          tag: "Knowledge",
-          title: "Magnesium glycinate vs. oxide: clinical differences",
+          tag: "Lifestyle Medicine",
+          title: "Chelated minerals and the complete micronutrient picture",
           coming: "Coming soon",
         },
         {
           tag: "Guide",
-          title: "How to read supplement labels - Vietnamese translation guide",
+          title: "How to read supplement labels - a practical guide",
           coming: "Coming soon",
         },
       ],
     },
     cta: {
-      headline: "Start your health journey with KORE",
+      headline: "Start your Longevity journey with KORE",
       description:
-        "Sign up for product updates, health knowledge, and exclusive offers when KORE launches.",
+        "Sign up for health knowledge and the latest updates when KORE launches.",
       placeholder: "Your email",
       button: "Subscribe",
       note: "We respect your privacy. Unsubscribe anytime.",
     },
     footer: {
       tagline: "Health Solution Provider",
-      copyright: "KORE Vietnam. In partnership with Chan Tam Pharma.",
+      copyright: "KORE Vietnam.",
       links: {
         about: "About",
-        products: "Products",
-        blog: "Knowledge",
+        products: "Knowledge",
+        blog: "KORE Lab",
         contact: "Contact",
       },
     },
