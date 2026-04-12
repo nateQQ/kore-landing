@@ -66,7 +66,7 @@ function Header() {
           <a href="#team" className="hover:text-white transition-colors">
             {t.nav.team}
           </a>
-          <a href="mailto:neil@kore.vn" className="hover:text-white transition-colors">
+          <a href="mailto:ann@kore.vn" className="hover:text-white transition-colors">
             {t.nav.contact}
           </a>
         </nav>
@@ -124,7 +124,7 @@ function Header() {
             {t.nav.team}
           </a>
           <a
-            href="mailto:neil@kore.vn"
+            href="mailto:ann@kore.vn"
             onClick={() => setMenuOpen(false)}
             className="text-sm font-medium text-white/80 hover:text-white transition-colors"
           >
@@ -168,7 +168,7 @@ function StatsBar() {
 function HeroSection() {
   const { t } = useLanguage();
   return (
-    <section className="relative flex items-center overflow-hidden" style={{ minHeight: "90vh", background: "linear-gradient(135deg, #040D2E 0%, #081545 40%, #040D2E 100%)" }}>
+    <section className="relative flex items-center overflow-hidden" style={{ minHeight: "100vh", background: "linear-gradient(135deg, #040D2E 0%, #081545 40%, #040D2E 100%)" }}>
       {/* ── Abstract background layer ── */}
 
       {/* Radial glow - offset right */}
@@ -406,6 +406,28 @@ function ApproachSection() {
             <p className="text-base text-steel leading-[1.7]">
               {t.approach.description}
             </p>
+          </div>
+        </div>
+
+        {/* The Gap - problem statement */}
+        <div className="mt-12 border-t border-lapis/10 pt-10">
+          <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-lapis/40 mb-8">
+            {t.approach.gap.label}
+          </p>
+          <div className="grid md:grid-cols-3 gap-8 md:gap-12">
+            {t.approach.gap.items.map((item, i) => (
+              <div key={i}>
+                <span className="text-[11px] font-bold tracking-[0.15em] text-lapis/25 uppercase tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h4 className="mt-2 text-[15px] font-bold text-near-black leading-snug">
+                  {item.title}
+                </h4>
+                <p className="mt-2 text-sm text-steel leading-[1.65]">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -828,7 +850,7 @@ function Footer() {
             <a href="#team" className="hover:text-lapis transition-colors">
               {t.footer.links.blog}
             </a>
-            <a href="mailto:neil@kore.vn" className="hover:text-lapis transition-colors">
+            <a href="mailto:ann@kore.vn" className="hover:text-lapis transition-colors">
               {t.footer.links.contact}
             </a>
           </nav>

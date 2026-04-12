@@ -48,6 +48,23 @@ export const translations = {
       subheadline: "KORE - phong trào giáo dục sức khoẻ",
       description:
         "Người Việt ngày càng sống thọ hơn. Nhưng sống thọ không có nghĩa là sống khoẻ. Khoảng cách đó phần lớn nằm ở kiến thức vi chất - cơ thể cần gì, cần bao nhiêu, và từ nguồn nào thực sự có tác dụng.",
+      gap: {
+        label: "Thực trạng",
+        items: [
+          {
+            title: "Ý thức cao, kiến thức thấp",
+            desc: "Người tiêu dùng Việt Nam biết họ cần supplement - nhưng không biết loại nào đúng, liều nào đủ, và từ nguồn nào đáng tin.",
+          },
+          {
+            title: "Kệ hàng đầy, hiệu quả rỗng",
+            desc: "Đa số sản phẩm dùng công thức đa thành phần, liều dưới ngưỡng điều trị - xây dựng để bán, không phải để có tác dụng.",
+          },
+          {
+            title: "Không ai dẫn đường",
+            desc: "Chưa có thương hiệu nào đặt giáo dục sức khoẻ lên trước bán hàng. KORE được xây dựng để thay đổi điều đó.",
+          },
+        ],
+      },
       pillars: [
         {
           key: "Curate",
@@ -73,14 +90,14 @@ export const translations = {
         "Từ hành trình cá nhân đến sứ mệnh chung - đó là câu chuyện của KORE.",
       members: [
         {
-          name: "Tú Anh",
+          name: "Ann Anh Nguyen",
           title: "Co-founder - Lifestyle Medicine",
           bio: "Đến với sức khoẻ qua hành trình cá nhân, Tú Anh mang góc nhìn Lifestyle Medicine vào KORE: làm sao để kiến thức phức tạp trở nên gần gũi, để mọi người thực sự hiểu cơ thể mình cần gì.",
           quote:
             "Tôi bắt đầu từ việc tìm câu trả lời cho chính mình. Rồi nhận ra người xung quanh cũng đang thiếu những câu trả lời đó.",
         },
         {
-          name: "Tú Nguyễn",
+          name: "Tiffany Tu Nguyen",
           title: "Co-founder - Dược sĩ",
           bio: "Mang vào KORE góc nhìn dược lý và tiêu chuẩn lâm sàng: sản phẩm nào thực sự đạt chuẩn, thành phần nào có sinh khả dụng tốt, đâu là ranh giới giữa chất lượng thật và chỉ đẹp trên nhãn.",
           quote:
@@ -232,6 +249,23 @@ export const translations = {
       subheadline: "KORE - a health education movement",
       description:
         "Vietnamese people are living longer. But living longer doesn't mean living healthier. That gap is mostly about knowledge - what the body needs, how much, and from which sources that actually work.",
+      gap: {
+        label: "The problem",
+        items: [
+          {
+            title: "Health-aware, supplement-illiterate",
+            desc: "Vietnamese consumers know they should supplement - but not which kind, what dose, or which source to trust.",
+          },
+          {
+            title: "Shelves full, outcomes empty",
+            desc: "Most products use multi-ingredient, sub-therapeutic formulas - built to sell, not to work.",
+          },
+          {
+            title: "No one leading the way",
+            desc: "No brand has put health education before sales. KORE was built to change that.",
+          },
+        ],
+      },
       pillars: [
         {
           key: "Curate",
@@ -257,14 +291,14 @@ export const translations = {
         "From personal search to shared mission - that is the story of KORE.",
       members: [
         {
-          name: "Tu Anh",
+          name: "Ann Anh Nguyen",
           title: "Co-founder - Lifestyle Medicine",
           bio: "Coming to health through a personal journey, Tu Anh brings the Lifestyle Medicine perspective: making complex knowledge accessible so everyone truly understands what their body needs.",
           quote:
             "I started by finding answers for myself. Then realized the people around me were missing those same answers.",
         },
         {
-          name: "Tu Nguyen",
+          name: "Tiffany Tu Nguyen",
           title: "Co-founder - Pharmacist",
           bio: "Bringing pharmaceutical expertise and clinical standards to KORE: which products truly meet standards, which forms offer real bioavailability, and where genuine quality ends and marketing begins.",
           quote:
